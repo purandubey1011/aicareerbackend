@@ -9,13 +9,32 @@ A Node.js API that helps students find a career direction. A student answers que
 - JWT authentication on private routes
 - Progress status for each student
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Student signs in] --> B[Answers the form for this step]
+  B --> C[(MongoDB)]
+  B --> D[OpenAI writes a result]
+  D --> E[Next step opens]
+  E --> B
+```
+
+## Main routes
+
+| Route | What it does |
+|---|---|
+| `/api/v1/user` | Sign up, sign in, Google login, password reset, progress |
+| `/api/v1/form` | Saves the answers for steps 1, 2 and 3 |
+| `/api/v1/ai` | Writes the AI result for each step, plus a deeper report |
+
 ## Tech stack
 
 Node.js, Express, MongoDB, Mongoose, OpenAI API, Google OAuth, Nodemailer, ImageKit, JWT
 
 ## Run it
 
-Create a `.env` file with your own values for `PORT`, `HOST`, `NODE_ENV`, `MONGO_URL`, `JWT_SECRET`, `JWT_EXPIRE`, `COOKIE_EXPIRE`, `EXPRESS_SESSION_SECRET`, `OPENAI_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `EMAIL_USER`, `EMAIL_PASS`, `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY` and `IMAGEKIT_ENDPOINT`, then:
+Copy `.env.example` to `.env` and add your own values, then:
 
 ```bash
 npm install
